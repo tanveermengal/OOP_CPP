@@ -1,0 +1,78 @@
+// h
+ #ifndef "fullname_h"
+ #define "fullname_h"
+#include <iostream>
+using namespace std;
+
+class FullName
+{
+   char* honour{};
+   char* title{};
+   char* first{};
+   char middle{};
+   char* last{};
+
+   public:
+   FullName();
+
+   FullName(char* t,char * f,char m,char*l,char* h);
+   void setHonour(char*);
+   FullName (const FullName&other);
+   void print();
+    
+};
+ostream& operator<<(ostream& os, const ostream);
+
+ #endif
+
+// implentation
+#include <iostream>
+#include "fullname.h"
+using namespace std;
+
+FullName::FullName(char* t,char * f,char m,char*l,char* h){
+
+    title=t;
+first=f;
+middle=m;
+last=l;
+honour=h;
+
+FullName::FullName (const FullName&other){
+    title=other.title;
+    first=other.first;
+    middle=other.middle;
+    last=other.last;
+    honour=other.honour;
+  }
+    FullName& FullName::operator=(const FullName& other) {
+    if (this != &other) { 
+        title=other.title;
+        first = other.first;
+        middle = other.middle;
+        last = other.last;
+         honour=other.honour;
+    }
+    return *this;
+}
+
+void Name::print(){
+    cout<<title<<','<<first<<','<<middle<<','<<last<<honour;
+}
+
+//main
+#include <iostream>
+#include "fullname.h"
+using namespace std;
+int main(){
+
+    FullName name1{"Mr.","certified",'F',"Programmer","Khagga"};
+    FullName name2{name1};
+    name2.setHonour("Chaudary");
+    name1.print();
+    cout<<endl;
+    name2.print();
+    cout<<endl;
+    return 0;
+}
+
