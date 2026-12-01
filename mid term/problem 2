@@ -1,0 +1,74 @@
+// .h
+
+#ifndef titledname_h
+#define titledname_h
+
+#include <iostream>
+using namespace std;
+
+class TitledName
+{
+    char * title{};
+   char * first{};
+   char middle{};
+   char * last{};
+public:
+    TitledName();
+    TitledName (char* t,char * f,char m,char*l);
+   
+    void setTitle(char*);
+    
+    void print();
+};
+ostream& operator<<(ostream& os, const ostream);
+
+
+#endif
+
+
+//implementation
+#include <iostream>
+#include "titledname.h"
+using namespace std;
+
+TitledName:: TitledName (char * t,char * f,char m,char*l){
+title=t;
+first=f;
+middle=m;
+last=l;
+}
+ TitledName::TitledName (const TitledName&other){
+    first=other.first;
+    middle=other.middle;
+    last=other.last;
+  }
+    TitledName& TitledName::operator=(const TitledName& other) {
+    if (this != &other) { 
+        title=other.title;
+        first = other.first;
+        middle = other.middle;
+        last = other.last;
+    }
+    return *this;
+}
+void TitledName::print(){
+    cout<<title<<','<<first<<','<<middle<<','<<last;
+}
+
+// main
+#include <iostream>
+#include "titledname.h"
+using namespace std;
+int main(){
+    TitledName name1{"Mr","Certified",'F',"Programmer"};
+    TitledName name2{name1};
+    name2.setTitle("Mrs");
+    name1.print();
+    cout<<endl;
+    name2.print();
+    cout<<endl;
+    return 0;
+    
+
+
+}
