@@ -1,0 +1,73 @@
+// .h
+#ifndef "name_h"
+#define "name_h"
+
+#include <iostream>
+using namespace std;
+
+class Name 
+{
+   char* first{};
+   char middle{};
+   char* last{};
+
+
+ public:
+    Name();
+    Name (char* f,char m, char* l);
+    Name (const Name&other);
+    
+    void print();
+   Name& operator=(const Name& other);
+};
+
+ostream& operator<<(ostream& os, const ostream);
+#endif
+
+
+/implementation
+#include "name.h"
+#include <iostream>
+using namespace std;
+
+Name::Name(char* f, char m, char* l){
+first=f;
+middle=m;
+last=l; 
+    
+}
+  Name::Name (const Name&other){
+    first=other.first;
+    middle=other.middle;
+    last=other.last;
+  }
+    Name& Name::operator=(const Name& other) {
+    if (this != &other) { 
+        first = other.first;
+        middle = other.middle;
+        last = other.last;
+    }
+    return *this;
+ }
+ void Name::print(){
+    cout<<first<<','<<middle<<','<<last;
+}
+
+/main
+#include "name.h"
+#include <iostream>
+using namespace std;
+
+int main(){
+    Name name1{"Object",'O',"Programming"};
+    Name name2{name1};
+    name2.print();
+    cout<<endl;
+    Name name3{"Certified",'F',"Programmer"};
+    name3.print();
+    cout<<endl;
+    name3=name2;
+    name3.print();
+    cout<<endl;
+    return 0;
+}
