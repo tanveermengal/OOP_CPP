@@ -1,0 +1,24 @@
+// Darray.h file
+
+#ifndef _DARRAY_H
+#define _DARRAY_H
+#include <iostream>
+using namespace std;
+
+class Darray
+{
+    int * iptr{};
+    int size{};
+    int capacity{};
+
+public:
+    Darray ();
+    void push_back(int value);
+Darray& operator=(const Darray& rhs);
+friend ostream& operator<<(ostream& os, const Darray& obj);
+~Darray();
+
+};
+
+
+#endif 
